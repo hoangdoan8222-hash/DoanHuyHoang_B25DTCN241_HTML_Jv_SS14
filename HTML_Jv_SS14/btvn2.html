@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách sản phẩm</title>
+</head>
+
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<ul id="product-list"></ul>
+
+<h3>Thêm sản phẩm</h3>
+
+<form id="product-form">
+    <input type="text" id="name" placeholder="Tên sản phẩm">
+    <input type="number" id="price" placeholder="Giá sản phẩm">
+    <button type="submit">Thêm</button>
+</form>
+
+<script>
+
+let products = [
+    {name:"iPhone 15",price:1200},
+    {name:"Samsung S23",price:900}
+];
+
+let productList = document.getElementById("product-list");
+
+products.forEach(function(product){
+
+    let li = document.createElement("li");
+    li.className = "product-item";
+
+    li.innerHTML = product.name + " - " + product.price;
+
+    productList.appendChild(li);
+
+});
+
+let form = document.getElementById("product-form");
+
+form.addEventListener("submit",function(e){
+
+    e.preventDefault(); 
+
+    let name = document.getElementById("name").value;
+    let price = document.getElementById("price").value;
+
+    let newProduct = {
+        name: name,
+        price: price
+    };
+
+    let li = document.createElement("li");
+    li.className = "product-item";
+    li.innerHTML = newProduct.name + " - " + newProduct.price;
+
+    productList.appendChild(li);
+
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+
+});
+
+</script>
+
+</body>
+</html>

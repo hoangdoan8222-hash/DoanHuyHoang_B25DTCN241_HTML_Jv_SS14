@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách sản phẩm</title>
+</head>
+
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<ul id="product-list"></ul>
+
+<h3>Thêm sản phẩm</h3>
+
+<form id="product-form">
+<input type="text" id="name" placeholder="Tên sản phẩm">
+<input type="number" id="price" placeholder="Giá sản phẩm">
+<button type="submit">Thêm</button>
+</form>
+
+<script>
+
+let products = [
+{name:"iPhone 15",price:1200000},
+{name:"Samsung S23",price:900000}
+];
+
+let productList = document.getElementById("product-list");
+
+function formatPrice(price){
+return Number(price).toLocaleString("vi-VN") + " VND";
+}
+
+function addProduct(product){
+
+let li = document.createElement("li");
+li.className = "product-item";
+
+li.innerHTML =
+product.name + " - " +
+'<span class="price">'+ formatPrice(product.price) +'</span>' +
+' <button class="edit-price-btn">Sửa giá</button>' +
+' <button class="delete-btn">Xóa</button>';
+
+productList.appendChild(li);
+
+let deleteBtn = li.querySelector(".delete-btn");
+
+deleteBtn.addEventListener("click",function(){
+
+let check = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+
+if(check){
+li.remove();
+}
+
+});
+
+let editBtn = li.querySelector(".edit-price-btn");
+
+editBtn.addEventListener("click",function(){
+
+let newPrice = prompt("Nhập giá mới (VND):");
+
+if(newPrice){
+li.querySelector(".price").innerText = formatPrice(newPrice);
+}
+
+});
+
+}
+
+products.forEach(function(product){
+addProduct(product);
+});
+
+let form = document.getElementById("product-form");
+
+form.addEventListener("submit",function(e){
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let price = document.getElementById("price").value;
+
+let newProduct = {
+name:name,
+price:price
+};
+
+addProduct(newProduct);
+
+document.getElementById("name").value="";
+document.getElementById("price").value="";
+
+});
+
+</script>
+
+</body>
+</html>

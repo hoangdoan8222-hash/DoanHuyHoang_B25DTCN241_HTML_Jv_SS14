@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh sách sản phẩm</title>
+</head>
+
+<body>
+
+<h2>Danh sách sản phẩm</h2>
+
+<ul id="product-list"></ul>
+
+<script>
+
+let products = [
+    { name: "iPhone 15", price: 1200 },
+    { name: "Samsung S23", price: 900 },
+    { name: "Oppo Reno", price: 450 }
+];
+
+let productList = document.getElementById("product-list");
+
+products.forEach(function(product){
+
+    let div = document.createElement("div");
+    div.className = "product";
+
+    div.innerHTML = `
+        <p>Tên: ${product.name}</p>
+        <p>Giá: ${product.price}</p>
+    `;
+
+    productList.appendChild(div);
+
+});
+
+</script>
+
+</body>
+</html>
